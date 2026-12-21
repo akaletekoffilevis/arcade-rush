@@ -28,7 +28,8 @@ export default function SnakeGame() {
       const rect = canvas.getBoundingClientRect();
       canvas.width = Math.floor(rect.width * dpr);
       canvas.height = Math.floor(rect.height * dpr);
-      ctx.setTransform(dpr * (rect.width / W), 0, 0, dpr * (rect.height / H), 0, 0);
+      const scale = Math.min(rect.width / W, rect.height / H);
+      ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * (rect.width - W * scale) / 2, dpr * (rect.height - H * scale) / 2);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
