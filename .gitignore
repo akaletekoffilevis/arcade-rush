@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.superpowers/
+*.log
+.DS_Store
+node_modules/.tmp/
+# Sons locaux (ne pas pousser; déposés manuellement dans public/sounds/)
+public/sounds/*
+!public/sounds/README.md
