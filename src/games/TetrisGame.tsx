@@ -62,9 +62,11 @@ function rotateShape(s: number[][], times: number): number[][] {
 }
 
     let piece = 0, rot = 0, px = 3, py = 0;
+    let nextPiece = Math.floor(Math.random() * PIECES.length);
     let sc = 0, ln = 0, level = 1;
     const newPiece = () => {
-      piece = Math.floor(Math.random() * PIECES.length);
+      piece = nextPiece;
+      nextPiece = Math.floor(Math.random() * PIECES.length);
       rot = 0; px = 3; py = 0;
       if (collide(px, py, rot)) setStatus("over");
     };
@@ -152,9 +154,20 @@ function rotateShape(s: number[][], times: number): number[][] {
             ctx.fillStyle = COLORS[piece];
             ctx.fillRect((px + j) * CELL + 1, (py + i) * CELL + 1, CELL - 2, CELL - 2);
           }
-      // border
-      ctx.strokeStyle = "rgba(255,255,255,0.1)";
-      ctx.strokeRect(0, 0, W, H);
+      // next piece preview (top-right corner)
+      const ns = rotateShape(PIECES[nextPiece], 0);
+      const previewX = W - 4 * CELL - 4;
+      const previewY = 4;
+      ctx.fillStyle = "rgba(0,0,0,0.5)";
+      ctx.fillRect(previewX - 2, previewY - 2, 4 * CELL + 4, 4 * CELL + 4);
+      ctx.strokeStyle = "rgba(255,255,255,0.15)";
+      ctx.strokeRect(previewX - 2, previewY - 2, 4 * CELL + 4, 4 * CELL + 4);
+      for (let i = 0; i < ns.length; i++)
+        for (let j = 0; j < ns[i].length; j++)
+          if (ns[i][j]) {
+            ctx.fillStyle = COLORS[nextPiece];
+            ctx.fillRect(previewX + j * (CELL * 0.6), previewY + i * (CELL * 0.6), CELL * 0.6 - 1, CELL * 0.6 - 1);
+          }
 
       raf = requestAnimationFrame(loop);
     };
